@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-card: hsl(var(--card));
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-fade-in-delay-1: fade-in 0.6s ease-out 0.15s forwards;
+  --animate-fade-in-delay-2: fade-in 0.6s ease-out 0.3s forwards;
+  --animate-fade-in-delay-3: fade-in 0.6s ease-out 0.45s forwards;
+  --animate-fade-in-delay-4: fade-in 0.6s ease-out 0.6s forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+
+    --primary: 242 78% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 94%;
+
+    --card: 224 64% 7%;
+
+    --primary: 242 85% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --border: 220 35% 15%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @media (width >= 640px) {
+    max-width: 640px;
+  }
+  @media (width >= 768px) {
+    max-width: 768px;
+  }
+  @media (width >= 1024px) {
+    max-width: 1024px;
+  }
+  @media (width >= 1280px) {
+    max-width: 1280px;
+  }
+  @media (width >= 1400px) {
+    max-width: 1360px;
+  }
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 dark:from-indigo-400 dark:via-violet-300 dark:to-cyan-400 font-extrabold;
+}
+
+@utility card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/40;
+}
+
+@utility gradient-border {
+  @apply relative rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md transition-all duration-300 hover:border-primary/40 shadow-sm;
+}
+
+@utility cosmic-button {
+  @apply px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm
+         transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25
+         active:scale-98 cursor-pointer inline-flex items-center justify-center gap-2;
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
